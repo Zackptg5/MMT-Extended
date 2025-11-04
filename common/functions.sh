@@ -172,6 +172,7 @@ set -x
 [ -z $DYNLIB ] && DYNLIB=false
 [ -z $PARTOVER ] && PARTOVER=false
 [ -z $SYSTEM_ROOT ] && SYSTEM_ROOT=$SYSTEM_AS_ROOT # renamed in magisk v26.3
+[ -z $NVBASE ] && NVBASE="/data/adb" # removed in magisk v28
 [ -z $SERVICED ] && SERVICED=$NVBASE/service.d # removed in magisk v26.2
 [ -z $POSTFSDATAD ] && POSTFSDATAD=$NVBASE/post-fs-data.d # removed in magisk v26.2
 INFO=$NVBASE/modules/.$MODID-files
