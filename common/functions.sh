@@ -57,7 +57,7 @@ device_check() {
 }
 
 cp_ch() {
-  local opt=`getopt -o nr -- "$@"` BAK=true UBAK=true FOL=false
+  local opt=`getopt -o nr -- "$@"` BAK=true UBAK=true FOL=false OFILE
   eval set -- "$opt"
   while true; do
     case "$1" in
@@ -91,6 +91,10 @@ cp_ch() {
     fi
     install -D -m $PERM "$OFILE" "$FILE"
   done
+}
+
+rm_if_same() {
+  cmp -s "$1" "$2" && rm "$2"
 }
 
 install_script() {
@@ -172,6 +176,7 @@ set -x
 [ -z $DYNLIB ] && DYNLIB=false
 [ -z $PARTOVER ] && PARTOVER=false
 [ -z $SYSTEM_ROOT ] && SYSTEM_ROOT=$SYSTEM_AS_ROOT # renamed in magisk v26.3
+[ -z $NVBASE ] && NVBASE="/data/adb" # removed in magisk v28
 [ -z $SERVICED ] && SERVICED=$NVBASE/service.d # removed in magisk v26.2
 [ -z $POSTFSDATAD ] && POSTFSDATAD=$NVBASE/post-fs-data.d # removed in magisk v26.2
 INFO=$NVBASE/modules/.$MODID-files
